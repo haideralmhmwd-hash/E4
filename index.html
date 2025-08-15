@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقرر اللغة الإنجليزية لتكنولوجيا المعلومات والاتصالات - فريق Pixel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--light);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--accent);
+            animation: pulse 2s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            from { box-shadow: 0 0 15px rgba(67, 97, 238, 0.5); }
+            to { box-shadow: 0 0 30px rgba(67, 97, 238, 0.8); }
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--success);
+            text-shadow: 0 0 10px rgba(76, 201, 240, 0.7);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+        
+        .note-box {
+            background: rgba(247, 37, 133, 0.2);
+            border-left: 5px solid var(--warning);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        .team-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .page-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .nav-btn {
+            background: rgba(67, 97, 238, 0.3);
+            border: 2px solid var(--accent);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .content-pages {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        
+        .page {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: none;
+            border: 2px solid var(--accent);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .page-title {
+            font-size: 2rem;
+            color: var(--success);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+            text-align: center;
+        }
+        
+        .content-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .content-section {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .english-content, .arabic-content {
+            background: rgba(33, 37, 41, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--gray);
+        }
+        
+        .content-title {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .questions-container {
+            margin-top: 30px;
+        }
+        
+        .question {
+            background: rgba(33, 37, 41, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--gray);
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--success);
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 12px 15px;
+            background: rgba(67, 97, 238, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray);
+        }
+        
+        .option:hover {
+            background: rgba(67, 97, 238, 0.4);
+            transform: translateX(-5px);
+        }
+        
+        .option.correct {
+            background: rgba(76, 175, 80, 0.7);
+            border-color: #4CAF50;
+        }
+        
+        .option.incorrect {
+            background: rgba(244, 67, 54, 0.7);
+            border-color: #F44336;
+        }
+        
+        .images-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .image-box {
+            background: rgba(33, 37, 41, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--gray);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-box:hover {
+            transform: translateY(-10px);
+        }
+        
+        .image-placeholder {
+            height: 150px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .image-label {
+            padding: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .conclusion {
+            font-style: italic;
+            margin-top: 20px;
+            color: var(--success);
+        }
+        
+        .team-signature {
+            font-weight: bold;
+            color: var(--accent);
+            margin-top: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .highlight {
+            color: var(--warning);
+            font-weight: bold;
+        }
+        
+        .code-example {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: monospace;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--accent), transparent);
+            margin: 25px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-laptop-code"></i> مقرر اللغة الإنجليزية لتكنولوجيا المعلومات والاتصالات</h1>
+            <div class="subtitle">دليل تعليمي شامل لفهم مفاهيم تكنولوجيا المعلومات باللغة الإنجليزية</div>
+            
+            <div class="note-box">
+                <strong>ملاحظة:</strong> هذا الملف التعليمي هو عمل طلابي لفريق Pixel ولا يغني عن المقرر الرسمي للدكتور. يهدف إلى تعزيز الفهم الذاتي للمادة فقط.
+            </div>
+            
+            <div class="team-badge">
+                <i class="fas fa-users"></i> فريق Pixel
+            </div>
+        </header>
+        
+        <div class="page-nav">
+            <button class="nav-btn active" data-page="page1">الجداول الإلكترونية وقواعد البيانات</button>
+            <button class="nav-btn" data-page="page2">الرسومات والتصميم</button>
+            <button class="nav-btn" data-page="page3">الوسائط المتعددة</button>
+            <button class="nav-btn" data-page="page4">البرمجة</button>
+            <button class="nav-btn" data-page="page5">البادئات (Prefixes)</button>
+            <button class="nav-btn" data-page="page6">اللواحق (Suffixes)</button>
+            <button class="nav-btn" data-page="page7">المركبات (Compounds)</button>
+        </div>
+        
+        <div class="content-pages">
+            <!-- الصفحة 1: الجداول الإلكترونية وقواعد البيانات -->
+            <div id="page1" class="page active">
+                <h2 class="page-title"><i class="fas fa-table"></i> الجداول الإلكترونية وقواعد البيانات</h2>
+                
+                <div class="content-section">
+                    <div class="english-content">
+                        <h3 class="content-title">English Content</h3>
+                        <p>Spreadsheet programs help manage finances through mathematical tables organized in rows and columns. Cells hold text, numbers, or formulas. Formulas calculate values (e.g., totals, percentages). Built-in functions like <span class="highlight">=SUM(D2:D7)</span> simplify complex calculations. Format menus customize fonts, alignment, and borders.</p>
+                        <p>Databases are computerized record-keeping systems. Records contain fields (e.g., Title, Name). Data types include:</p>
+                        <ul>
+                            <li><span class="highlight">Text:</span> Letters/numbers not for calculations</li>
+                            <li><span class="highlight">Number:</span> For calculations</li>
+                            <li><span class="highlight">Memo:</span> Long texts</li>
+                            <li><span class="highlight">Date/Time:</span> Dates/times</li>
+                            <li><span class="highlight">AutoNumber:</span> Unique record IDs</li>
+                            <li><span class="highlight">OLE Object:</span> Sounds/pictures</li>
+                            <li><span class="highlight">Yes/No:</span> True/False values</li>
+                            <li><span class="highlight">Hyperlink:</span> Website links</li>
+                        </ul>
+                        <p>Indexes speed up searches. Relational databases link files via common fields (e.g., DEPARTMENT NUMBER). Queries extract specific information (e.g., customers spending >£9,000/month).</p>
+                    </div>
+                    
+                    <div class="arabic-content">
+                        <h3 class="content-title">الترجمة السياقية</h3>
+                        <p>تُساعد برامج <span class="highlight">الجداول الإلكترونية</span> في إدارة الشؤون المالية من خلال جداول رياضية منظمة في صفوف وأعمدة. تحتوي الخلايا على نصوص أو أرقام أو صيغ. تحسب الصيغ القيم (مثل المجاميع والنسب المئوية). تبسط الدوال المدمجة مثل <span class="highlight">=SUM(D2:D7)</span> العمليات الحسابية المعقدة. تتيح قوائم التنسيق تخصيص الخطوط والمحاذاة والحدود.</p>
+                        <p><span class="highlight">قواعد البيانات</span> أنظمة حوسبة لحفظ السجلات. تحتوي السجلات على حقول (مثل اللقب، الاسم). تتضمن أنواع البيانات:</p>
+                        <ul>
+                            <li><span class="highlight">نصي:</span> أحرف/أرقام غير مخصصة للحسابات</li>
+                            <li><span class="highlight">رقمي:</span> للحسابات</li>
+                            <li><span class="highlight">مذكرة:</span> نصوص طويلة</li>
+                            <li><span class="highlight">تاريخ/وقت:</span> تواريخ وأوقات</li>
+                            <li><span class="highlight">تلقائي الترقيم:</span> معرفات سجلات فريدة</li>
+                            <li><span class="highlight">كائن OLE:</span> أصوات/صور</li>
+                            <li><span class="highlight">نعم/لا:</span> قيم صحيحة/خاطئة</li>
+                            <li><span class="highlight">رابط تشعبي:</span> روابط مواقع ويب</li>
+                        </ul>
+                        <p>تُسرع الفهارس عمليات البحث. تربط قواعد البيانات العلائقية الملفات عبر حقول مشتركة (مثل رقم القسم). تستخرج الاستعلامات معلومات محددة (مثل العملاء الذين ينفقون >£9,000 شهريًا).</p>
+                    </div>
+                </div>
+                
+                <div class="questions-container">
+                    <h3 class="content-title"><i class="fas fa-question-circle"></i> أسئلة تفاعلية</h3>
+                    
+                    <div class="question">
+                        <div class="question-text">1. What type of data would you use to store a product description?</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Number</div>
+                            <div class="option" data-correct="true">b) Text</div>
+                            <div class="option" data-correct="false">c) Date/Time</div>
+                            <div class="option" data-correct="false">d) AutoNumber</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">2. Which function calculates the total of cells D2 to D7?</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) =TOTAL(D2:D7)</div>
+                            <div class="option" data-correct="false">b) =ADD(D2:D7)</div>
+                            <div class="option" data-correct="true">c) =SUM(D2:D7)</div>
+                            <div class="option" data-correct="false">d) =CALCULATE(D2:D7)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">3. What is the purpose of database indexes?</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Store images</div>
+                            <div class="option" data-correct="true">b) Speed up searches</div>
+                            <div class="option" data-correct="false">c) Create hyperlinks</div>
+                            <div class="option" data-correct="false">d) Calculate formulas</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">4. Which data type is ideal for "True/False" values?</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Memo</div>
+                            <div class="option" data-correct="false">b) OLE Object</div>
+                            <div class="option" data-correct="true">c) Yes/No</div>
+                            <div class="option" data-correct="false">d) Hyperlink</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="images-container">
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: مثال جدول إلكتروني</div>
+                        <div class="image-label">Spreadsheet Example</div>
+                    </div>
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: حقول قاعدة البيانات</div>
+                        <div class="image-label">Database Fields</div>
+                    </div>
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: استعلام قاعدة البيانات</div>
+                        <div class="image-label">Database Query</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الصفحة 2: الرسومات والتصميم -->
+            <div id="page2" class="page">
+                <h2 class="page-title"><i class="fas fa-paint-brush"></i> الرسومات والتصميم</h2>
+                
+                <div class="content-section">
+                    <div class="english-content">
+                        <h3 class="content-title">English Content</h3>
+                        <p>Graphics software categories:</p>
+                        <ol>
+                            <li><span class="highlight">Bitmapped Graphics:</span> Images as pixels (resolution-dependent).</li>
+                            <li><span class="highlight">Vector Graphics:</span> Images as mathematical formulas (resolution-independent).</li>
+                        </ol>
+                        <p>Types include:</p>
+                        <ul>
+                            <li><span class="highlight">Image Manipulation:</span> Edit photos (e.g., add filters).</li>
+                            <li><span class="highlight">Painting/Drawing:</span> Freehand illustrations (e.g., Windows Paint).</li>
+                            <li><span class="highlight">Business Graphics:</span> Create charts for presentations.</li>
+                            <li><span class="highlight">CAD:</span> Design engineering/architectural models (wireframe → surface → rendering).</li>
+                            <li><span class="highlight">DTP:</span> Desktop publishing for books/posters.</li>
+                            <li><span class="highlight">Digital Art:</span> Create fractals (e.g., Mandelbrot set).</li>
+                            <li><span class="highlight">Animation:</span> Edit moving pictures (frame sequences).</li>
+                            <li><span class="highlight">GIS:</span> Create detailed maps.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="arabic-content">
+                        <h3 class="content-title">الترجمة السياقية</h3>
+                        <p>أنواع برامج الرسومات:</p>
+                        <ol>
+                            <li><span class="highlight">الرسومات النقطية:</span> تمثل الصور كبكسلات (تعتمد على الدقة).</li>
+                            <li><span class="highlight">الرسومات المتجهة:</span> تمثل الصور كصيغ رياضية (لا تعتمد على الدقة).</li>
+                        </ol>
+                        <p>تشمل الأنواع:</p>
+                        <ul>
+                            <li><span class="highlight">معالجة الصور:</span> تعديل الصور (مثل إضافة مرشحات).</li>
+                            <li><span class="highlight">الرسم/التلوين:</span> رسوم يدوية حرة (مثل Windows Paint).</li>
+                            <li><span class="highlight">رسومات الأعمال:</span> إنشاء مخططات للعروض التقديمية.</li>
+                            <li><span class="highlight">التصميم بمساعدة الحاسوب (CAD):</span> تصميم نماذج هندسية/معمارية (هيكل سلكي → سطح → تجسيد).</li>
+                            <li><span class="highlight">النشر المكتبي (DTP):</span> تصميم الكتب/الملصقات.</li>
+                            <li><span class="highlight">الفن الرقمي:</span> إنشاء أشكال كسورية (مثل مجموعة ماندلبروت).</li>
+                            <li><span class="highlight">الرسوم المتحركة:</span> تحرير الصور المتحركة (تسلسل الإطارات).</li>
+                            <li><span class="highlight">نظم المعلومات الجغرافية (GIS):</span> إنشاء خرائط تفصيلية.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="questions-container">
+                    <h3 class="content-title"><i class="fas fa-question-circle"></i> أسئلة تفاعلية</h3>
+                    
+                    <div class="question">
+                        <div class="question-text">1. Vector graphics are ideal for:</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Photos</div>
+                            <div class="option" data-correct="true">b) Logos and icons</div>
+                            <div class="option" data-correct="false">c) Web animations</div>
+                            <div class="option" data-correct="false">d) 3D rendering</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">2. What does CAD stand for?</div>
+                        <div class="options">
+                            <div class="option" data-correct="true">a) Computer-Aided Design</div>
+                            <div class="option" data-correct="false">b) Computer-Art Development</div>
+                            <div class="option" data-correct="false">c) Creative Art Design</div>
+                            <div class="option" data-correct="false">d) Computerized Artistic Drawing</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">3. Which step comes AFTER creating a wireframe in CAD?</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Rendering</div>
+                            <div class="option" data-correct="false">b) Adding textures</div>
+                            <div class="option" data-correct="true">c) Creating a surface</div>
+                            <div class="option" data-correct="false">d) Finalizing dimensions</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="images-container">
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: رسم متجهي</div>
+                        <div class="image-label">Vector Graphic</div>
+                    </div>
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: تصميم CAD</div>
+                        <div class="image-label">CAD Design</div>
+                    </div>
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: خريطة GIS</div>
+                        <div class="image-label">GIS Map</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الصفحة 3: الوسائط المتعددة -->
+            <div id="page3" class="page">
+                <h2 class="page-title"><i class="fas fa-film"></i> الوسائط المتعددة (Multimedia)</h2>
+                
+                <div class="content-section">
+                    <div class="english-content">
+                        <h3 class="content-title">English Content</h3>
+                        <p>Multimedia integrates text, graphics, sound, video, and animation. Key features:</p>
+                        <ul>
+                            <li><span class="highlight">Interactivity:</span> User-controlled content.</li>
+                            <li><span class="highlight">Hypertext/Hypermedia:</span> Clickable links to related content.</li>
+                            <li><span class="highlight">Hardware Requirements:</span> Fast CPU, ample RAM, sound card, speakers.</li>
+                            <li><span class="highlight">File Formats:</span>
+                                <ul>
+                                    <li>Text: .pdf, .doc, .html</li>
+                                    <li>Video: .avi, .mov, .mpg</li>
+                                    <li>Graphics: .gif, .jpg, .tif</li>
+                                    <li>Audio: .wav, .mp3, .ra</li>
+                                    <li>Compression: .zip, DivX</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <p>Applications include education, virtual reality, gaming, and streaming media.</p>
+                    </div>
+                    
+                    <div class="arabic-content">
+                        <h3 class="content-title">الترجمة السياقية</h3>
+                        <p>تدمج <span class="highlight">الوسائط المتعددة</span> النصوص والرسومات والصوت والفيديو والرسوم المتحركة. الميزات الرئيسية:</p>
+                        <ul>
+                            <li><span class="highlight">التفاعلية:</span> محتوى يتحكم فيه المستخدم.</li>
+                            <li><span class="highlight">النص التشعبي/الوسائط التشعبية:</span> روابط قابلة للنقر لمحتوى ذي صلة.</li>
+                            <li><span class="highlight">متطلبات الأجهزة:</span> معالج سريع، ذاكرة وافية، بطاقة صوت، مكبرات صوت.</li>
+                            <li><span class="highlight">تنسيقات الملفات:</span>
+                                <ul>
+                                    <li>نصوص: pdf.، doc.، html.</li>
+                                    <li>فيديو: avi.، mov.، mpg.</li>
+                                    <li>رسومات: gif.، jpg.، tif.</li>
+                                    <li>صوت: wav.، mp3.، ra.</li>
+                                    <li>ضغط: zip.، DivX</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <p>تشمل التطبيقات التعليم والواقع الافتراضي والألعاب ووسائط البث المباشر.</p>
+                    </div>
+                </div>
+                
+                <div class="questions-container">
+                    <h3 class="content-title"><i class="fas fa-question-circle"></i> أسئلة تفاعلية</h3>
+                    
+                    <div class="question">
+                        <div class="question-text">1. Hypermedia allows users to:</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Print documents</div>
+                            <div class="option" data-correct="true">b) Click on images/sounds for links</div>
+                            <div class="option" data-correct="false">c) Compress files</div>
+                            <div class="option" data-correct="false">d) Create spreadsheets</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">2. Which file format is used for compressed music?</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) .wav</div>
+                            <div class="option" data-correct="true">b) .mp3</div>
+                            <div class="option" data-correct="false">c) .avi</div>
+                            <div class="option" data-correct="false">d) .pdf</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="images-container">
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: عناصر الوسائط المتعددة</div>
+                        <div class="image-label">Multimedia Components</div>
+                    </div>
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: الواقع الافتراضي</div>
+                        <div class="image-label">Virtual Reality</div>
+                    </div>
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: بث مباشر</div>
+                        <div class="image-label">Streaming Media</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الصفحة 4: البرمجة -->
+            <div id="page4" class="page">
+                <h2 class="page-title"><i class="fas fa-code"></i> البرمجة (Programming)</h2>
+                
+                <div class="content-section">
+                    <div class="english-content">
+                        <h3 class="content-title">English Content</h3>
+                        <p>Programming involves writing instructions (code) for computers. Languages include:</p>
+                        <ul>
+                            <li><span class="highlight">Low-Level:</span> Machine code (0s/1s), Assembly (e.g., ADD, SUB).</li>
+                            <li><span class="highlight">High-Level:</span> Closer to human language (e.g., Java, Python). Compiled into machine code.</li>
+                            <li><span class="highlight">Markup Languages:</span> Format documents (e.g., HTML for web pages).</li>
+                        </ul>
+                        <p>Programming steps:</p>
+                        <ol>
+                            <li>Analyze the problem</li>
+                            <li>Design a flowchart</li>
+                            <li>Write code</li>
+                            <li>Test and debug</li>
+                            <li>Document the program</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="arabic-content">
+                        <h3 class="content-title">الترجمة السياقية</h3>
+                        <p>تتضمن <span class="highlight">البرمجة</span> كتابة تعليمات (كود) لأجهزة الحاسوب. تشمل اللغات:</p>
+                        <ul>
+                            <li><span class="highlight">منخفضة المستوى:</span> لغة الآلة (0 و1)، لغة التجميع (مثل ADD، SUB).</li>
+                            <li><span class="highlight">عالية المستوى:</span> أقرب للغة البشر (مثل Java، Python). تُترجم إلى لغة الآلة.</li>
+                            <li><span class="highlight">لغات الترميز:</span> تنسيق المستندات (مثل HTML لصفحات الويب).</li>
+                        </ul>
+                        <p>خطوات البرمجة:</p>
+                        <ol>
+                            <li>تحليل المشكلة</li>
+                            <li>تصميم مخطط انسيابي</li>
+                            <li>كتابة الكود</li>
+                            <li>الاختبار وتصحيح الأخطاء</li>
+                            <li>توثيق البرنامج</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="questions-container">
+                    <h3 class="content-title"><i class="fas fa-question-circle"></i> أسئلة تفاعلية</h3>
+                    
+                    <div class="question">
+                        <div class="question-text">1. Machine code consists of:</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) English words</div>
+                            <div class="option" data-correct="true">b) 0s and 1s</div>
+                            <div class="option" data-correct="false">c) Mathematical formulas</div>
+                            <div class="option" data-correct="false">d) Flowchart symbols</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">2. A flowchart visually represents:</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Database fields</div>
+                            <div class="option" data-correct="true">b) Program logic</div>
+                            <div class="option" data-correct="false">c) Network topologies</div>
+                            <div class="option" data-correct="false">d) Graphic resolutions</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="images-container">
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: مخطط انسيابي</div>
+                        <div class="image-label">Programming Flowchart</div>
+                    </div>
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: كود برمجي</div>
+                        <div class="image-label">Programming Code</div>
+                    </div>
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: تصحيح الأخطاء</div>
+                        <div class="image-label">Debugging</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الصفحة 5: البادئات -->
+            <div id="page5" class="page">
+                <h2 class="page-title"><i class="fas fa-font"></i> البادئات (Prefixes)</h2>
+                
+                <div class="content-section">
+                    <div class="english-content">
+                        <h3 class="content-title">Grammar Rule</h3>
+                        <p><span class="highlight">Prefixes</span> are added to the beginning of words to change their meaning. Examples:</p>
+                        <ul>
+                            <li><span class="highlight">e-</span> (electronic): e-learning, e-commerce</li>
+                            <li><span class="highlight">cyber-</span> (internet-related): cyberspace, cybersecurity</li>
+                            <li><span class="highlight">re-</span> (repeat/reverse): reboot, decompress</li>
+                            <li><span class="highlight">tele-</span> (remote): teleconferencing</li>
+                        </ul>
+                        
+                        <div class="section-divider"></div>
+                        
+                        <h3 class="content-title">Examples</h3>
+                        <ul>
+                            <li><span class="highlight">Non-:</span> Non-volatile memory</li>
+                            <li><span class="highlight">Un-:</span> Unformatted disk</li>
+                            <li><span class="highlight">Micro-:</span> Microbrowser</li>
+                            <li><span class="highlight">Re-:</span> Restart</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="arabic-content">
+                        <h3 class="content-title">القاعدة النحوية</h3>
+                        <p><span class="highlight">البادئات (Prefixes)</span> تُضاف لبداية الكلمات لتغيير معناها. أمثلة:</p>
+                        <ul>
+                            <li><span class="highlight">e-</span> (إلكتروني): e-learning, e-commerce</li>
+                            <li><span class="highlight">cyber-</span> (مرتبط بالإنترنت): cyberspace, cybersecurity</li>
+                            <li><span class="highlight">re-</span> (تكرار/عكس): reboot, decompress</li>
+                            <li><span class="highlight">tele-</span> (عن بُعد): teleconferencing</li>
+                        </ul>
+                        
+                        <div class="section-divider"></div>
+                        
+                        <h3 class="content-title">أمثلة توضيحية</h3>
+                        <ul>
+                            <li><span class="highlight">Non-:</span> Non-volatile memory (ذاكرة غير متطايرة)</li>
+                            <li><span class="highlight">Un-:</span> Unformatted disk (قرص غير مهيأ)</li>
+                            <li><span class="highlight">Micro-:</span> Microbrowser (متصفح مصغر)</li>
+                            <li><span class="highlight">Re-:</span> Restart (إعادة تشغيل)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="questions-container">
+                    <h3 class="content-title"><i class="fas fa-question-circle"></i> أسئلة نحوية</h3>
+                    
+                    <div class="question">
+                        <div class="question-text">1. "E-commerce" refers to:</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Electronic mail</div>
+                            <div class="option" data-correct="true">b) Online business</div>
+                            <div class="option" data-correct="false">c) Computer hardware</div>
+                            <div class="option" data-correct="false">d) Programming code</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">2. To "decompress" a file means to:</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Encrypt it</div>
+                            <div class="option" data-correct="true">b) Restore its original size</div>
+                            <div class="option" data-correct="false">c) Delete it</div>
+                            <div class="option" data-correct="false">d) Send it via email</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الصفحة 6: اللواحق -->
+            <div id="page6" class="page">
+                <h2 class="page-title"><i class="fas fa-text-height"></i> اللواحق (Suffixes)</h2>
+                
+                <div class="content-section">
+                    <div class="english-content">
+                        <h3 class="content-title">Grammar Rule</h3>
+                        <p><span class="highlight">Suffixes</span> are added to the end of words to change their grammatical function. Examples:</p>
+                        <ul>
+                            <li><span class="highlight">-er/-or:</span> (doer) programmer, animator</li>
+                            <li><span class="highlight">-able:</span> (capability) programmable, downloadable</li>
+                            <li><span class="highlight">-ware:</span> (software) software, malware</li>
+                        </ul>
+                        
+                        <div class="section-divider"></div>
+                        
+                        <h3 class="content-title">Examples</h3>
+                        <ul>
+                            <li><span class="highlight">Engineer:</span> Software engineer</li>
+                            <li><span class="highlight">Programmable:</span> Programmable keyboard</li>
+                            <li><span class="highlight">Freeware:</span> Free software</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="arabic-content">
+                        <h3 class="content-title">القاعدة النحوية</h3>
+                        <p><span class="highlight">اللواحق (Suffixes)</span> تُضاف لنهاية الكلمات لتغيير وظيفتها النحوية. أمثلة:</p>
+                        <ul>
+                            <li><span class="highlight">-er/-or:</span> (فاعل) programmer, animator</li>
+                            <li><span class="highlight">-able:</span> (قابلية) programmable, downloadable</li>
+                            <li><span class="highlight">-ware:</span> (برمجيات) software, malware</li>
+                        </ul>
+                        
+                        <div class="section-divider"></div>
+                        
+                        <h3 class="content-title">أمثلة توضيحية</h3>
+                        <ul>
+                            <li><span class="highlight">Engineer:</span> (مهندس) Software engineer</li>
+                            <li><span class="highlight">Programmable:</span> (قابل للبرمجة) Programmable keyboard</li>
+                            <li><span class="highlight">Freeware:</span> (برمجيات مجانية) Free software</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="questions-container">
+                    <h3 class="content-title"><i class="fas fa-question-circle"></i> أسئلة نحوية</h3>
+                    
+                    <div class="question">
+                        <div class="question-text">1. A "programmer" is someone who:</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Designs databases</div>
+                            <div class="option" data-correct="true">b) Writes code</div>
+                            <div class="option" data-correct="false">c) Creates graphics</div>
+                            <div class="option" data-correct="false">d) Manages networks</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">2. "Downloadable" means:</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Can be erased</div>
+                            <div class="option" data-correct="true">b) Can be downloaded</div>
+                            <div class="option" data-correct="false">c) Can be compressed</div>
+                            <div class="option" data-correct="false">d) Can be installed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الصفحة 7: المركبات -->
+            <div id="page7" class="page">
+                <h2 class="page-title"><i class="fas fa-object-group"></i> المركبات (Compounds)</h2>
+                
+                <div class="content-section">
+                    <div class="english-content">
+                        <h3 class="content-title">Grammar Rule</h3>
+                        <p><span class="highlight">Compounds</span> combine two words to form a new term. Types:</p>
+                        <ul>
+                            <li><span class="highlight">Noun + Noun:</span> web designer (web designer)</li>
+                            <li><span class="highlight">Adjective + Noun:</span> broadband (broadband)</li>
+                            <li><span class="highlight">Verb + Preposition:</span> login (login)</li>
+                        </ul>
+                        
+                        <div class="section-divider"></div>
+                        
+                        <h3 class="content-title">Examples</h3>
+                        <ul>
+                            <li><span class="highlight">Software engineer:</span> Software engineer</li>
+                            <li><span class="highlight">Search engine:</span> Search engine</li>
+                            <li><span class="highlight">User-friendly:</span> User-friendly</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="arabic-content">
+                        <h3 class="content-title">القاعدة النحوية</h3>
+                        <p><span class="highlight">المركبات (Compounds)</span> تجمع كلمتين لتكوين مصطلح جديد. أنواعها:</p>
+                        <ul>
+                            <li><span class="highlight">اسم + اسم:</span> web designer (مصمم ويب)</li>
+                            <li><span class="highlight">صفة + اسم:</span> broadband (نطاق عريض)</li>
+                            <li><span class="highlight">فعل + حرف جر:</span> login (تسجيل دخول)</li>
+                        </ul>
+                        
+                        <div class="section-divider"></div>
+                        
+                        <h3 class="content-title">أمثلة توضيحية</h3>
+                        <ul>
+                            <li><span class="highlight">Software engineer:</span> (مهندس برمجيات)</li>
+                            <li><span class="highlight">Search engine:</span> (محرك بحث)</li>
+                            <li><span class="highlight">User-friendly:</span> (سهل الاستخدام)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="questions-container">
+                    <h3 class="content-title"><i class="fas fa-question-circle"></i> أسئلة نحوية</h3>
+                    
+                    <div class="question">
+                        <div class="question-text">1. "Broadband" refers to:</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) A type of software</div>
+                            <div class="option" data-correct="true">b) High-speed internet</div>
+                            <div class="option" data-correct="false">c) A database field</div>
+                            <div class="option" data-correct="false">d) A programming language</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">2. A "search engine" helps you:</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">a) Design websites</div>
+                            <div class="option" data-correct="true">b) Find online information</div>
+                            <div class="option" data-correct="false">c) Create spreadsheets</div>
+                            <div class="option" data-correct="false">d) Program databases</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="images-container">
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: مركبات لغوية</div>
+                        <div class="image-label">Language Compounds</div>
+                    </div>
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: تصميم ويب</div>
+                        <div class="image-label">Web Design</div>
+                    </div>
+                    <div class="image-box">
+                        <div class="image-placeholder">صورة: نطاق عريض</div>
+                        <div class="image-label">Broadband</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="conclusion">
+                تم إعداد هذا الملف التعليمي من قبل <span class="highlight">فريق Pixel</span> لدعم فهمك لمفاهيم تكنولوجيا المعلومات والاتصالات.
+                يوصى بالرجوع إلى المقرر الرسمي والاستعانة بالدكتور للتفاصيل المتقدمة.
+            </div>
+            
+            <div class="team-signature">
+                <i class="fas fa-heart"></i> فريق Pixel - 2025 <i class="fas fa-laptop-code"></i>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Navigation between pages
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Hide all pages
+                document.querySelectorAll('.page').forEach(page => {
+                    page.style.display = 'none';
+                });
+                
+                // Show selected page
+                const pageId = button.getAttribute('data-page');
+                document.getElementById(pageId).style.display = 'block';
+            });
+        });
+        
+        // Interactive questions
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const question = this.closest('.question');
+                
+                // Remove any existing feedback
+                question.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                });
+                
+                // Add feedback based on correctness
+                if (this.getAttribute('data-correct') === 'true') {
+                    this.classList.add('correct');
+                } else {
+                    this.classList.add('incorrect');
+                    
+                    // Also show the correct answer
+                    question.querySelector('.option[data-correct="true"]').classList.add('correct');
+                }
+            });
+        });
+        
+        // Animation for page loading
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.opacity = '0';
+                setTimeout(() => {
+                    page.style.transition = 'opacity 0.5s ease';
+                    page.style.opacity = '1';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
